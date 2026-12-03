@@ -85,6 +85,11 @@ trivy: build ## Scan Docker image for vulnerabilities
 	@echo -e "\033[36m$@\033[0m"
 	@./tools/trivy.sh image --quiet --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --skip-files /usr/local/lib/python3.12/site-packages/pip/_vendor/bom.cdx.json ghcr.io/shakiyam/oci-cli | sed -n '/^Total:/,$$p'
 
+# --image-src remote skips a same-named local build, which trivy prefers by default
+trivy_published: ## Scan published Docker image for vulnerabilities
+	@echo -e "\033[36m$@\033[0m"
+	@./tools/trivy.sh image --quiet --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --skip-files /usr/local/lib/python3.12/site-packages/pip/_vendor/bom.cdx.json --image-src remote ghcr.io/shakiyam/oci-cli:latest | sed -n '/^Total:/,$$p'
+
 yamlfmt: ## Format YAML files
 	@echo -e "\033[36m$@\033[0m"
 	@./tools/yamlfmt.sh .github/zizmor.yml .github/workflows/*.yml
