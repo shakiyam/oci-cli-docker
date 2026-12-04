@@ -91,7 +91,7 @@ tzdata==2026.6
     # via arrow
 urllib3==2.8.0
     # via oci
-wcwidth==0.9.5
+wcwidth==0.9.6
     # via prompt-toolkit
 yarl==1.25.1
     # via aiohttp
