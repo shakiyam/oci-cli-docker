@@ -6,7 +6,7 @@ ALL_TARGETS := $(shell grep -E -o ^[0-9A-Za-z_-]+: $(MAKEFILE_LIST) | sed 's/://
 .PHONY: $(ALL_TARGETS)
 .DEFAULT_GOAL := help
 
-all: check_for_updates format lint build dive trivy pip_licenses test install ## Check for updates, format, lint, build, scan image, check licenses, test, and install
+all: check_for_updates format lint build trivy pip_licenses test install ## Check for updates, format, lint, build, scan image, check licenses, test, and install
 
 actionlint: ## Lint GitHub Actions workflow files
 	@echo -e "\033[36m$@\033[0m"
@@ -32,10 +32,6 @@ check_for_updates: check_for_action_updates check_for_library_updates ## Check f
 
 check_local_image:
 	@./tools/check_local_image.sh ghcr.io/shakiyam/oci-cli
-
-dive: build ## Analyze Docker image layers
-	@echo -e "\033[36m$@\033[0m"
-	@./tools/dive.sh --ci ghcr.io/shakiyam/oci-cli:latest | awk '/Inefficient Files:/{skip=1} /Results:/{skip=0} !skip'
 
 # --space-redirects=false writes redirects like shfmt does (>/dev/null); dockerfmt 1.0 adds a space by default
 dockerfmt: ## Format Dockerfile
