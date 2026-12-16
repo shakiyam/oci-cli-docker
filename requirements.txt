@@ -22,7 +22,7 @@ certifi==2026.11.20
     #   oci-cli
 cffi==2.1.1
     # via cryptography
-circuitbreaker==2.2.0
+circuitbreaker==2.3.0
     # via oci
 click==8.4.2
     # via oci-cli
@@ -41,13 +41,13 @@ idna==3.22
     # via yarl
 jmespath==1.0.1
     # via oci-cli
-multidict==7.2.1
+multidict==7.3.0
     # via
     #   aiohttp
     #   yarl
-oci==2.194.0
+oci==2.195.0
     # via oci-cli
-oci-cli==3.98.0
+oci-cli==3.99.0
     # via -r requirements.in
 prompt-toolkit==3.0.43
     # via oci-cli
@@ -89,7 +89,7 @@ typing-extensions==4.16.0
     #   pyopenssl
 tzdata==2026.6
     # via arrow
-urllib3==2.8.0
+urllib3==2.8.1
     # via oci
 wcwidth==0.9.6
     # via prompt-toolkit
