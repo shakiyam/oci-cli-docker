@@ -45,9 +45,9 @@ multidict==7.3.0
     # via
     #   aiohttp
     #   yarl
-oci==2.195.0
+oci==2.195.1
     # via oci-cli
-oci-cli==3.99.0
+oci-cli==3.99.1
     # via -r requirements.in
 prompt-toolkit==3.0.43
     # via oci-cli
